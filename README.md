@@ -2,20 +2,22 @@
 
 A native Commodore 64 SID player fork of SIDPLAY64 v1.21 by Glenn Rune Gallefoss (6R6 / GRG). The Rico modification focuses on continuous SID playlists, disk prefetch, smooth transitions and an updated presentation while preserving the original player and interface.
 
-## Current approved MASTER — TEST84B
+## Current approved MASTER — TEST92 (PASS)
 
-**Approved MASTER, November 27, 2026 (Rico-authorized promotion of TEST84B).**
+**Approved in VICE by Rico on November 27, 2026.** TEST92 is the active development baseline. TEST84B and earlier approved checkpoints are preserved.
 
-The eight-second transition engine was confirmed PASS in VICE at TEST83C. TEST84B retains that engine and completes the purple startup prompts.
-
-- [Frozen TEST84B launcher (00player.prg)](MASTERS/2026-11-27_TEST84B_MASTER/00player.prg)
-- [MASTER release notes and validation](MASTERS/2026-11-27_TEST84B_MASTER/README.md)
-- [Reproduce the exact TEST84B launcher](MASTERS/2026-11-27_TEST84B_MASTER/rebuild_test84b.py)
-- [Checksums](MASTERS/2026-11-27_TEST84B_MASTER/SHA256SUMS.txt)
+- [Frozen TEST92 launcher (00player.prg)](MASTERS/2026-11-27_TEST92_MASTER/00player.prg)
+- [MASTER release notes and validation](MASTERS/2026-11-27_TEST92_MASTER/README.md)
+- [Reconstruct and verify the exact TEST92 launcher](MASTERS/2026-11-27_TEST92_MASTER/rebuild_test92.py)
+- [SHA-256 checksums](MASTERS/2026-11-27_TEST92_MASTER/SHA256SUMS.txt)
+- [All approved checkpoints](MASTERS/README.md)
+- [Repository layout and experiment index](TESTS/README.md)
 - [Technical architecture and development guide](docs/RICO_MOD_DEVELOPMENT.md)
 - [Original upstream README](docs/UPSTREAM_README.md)
 
-The reference test disk is `SIDPLAY64MIX_TEST84B_NORDISCHSOUND_ALL_PURPLE_BOOT.d81`: 819,200 bytes, one launcher plus 100 original NordischSound PSIDs. The approved launcher is archived here; the full reference D81 is retained as a separate test artifact (its SHA-256 is recorded in the release notes and checksum file). The fade implementation in this release is **collection-specific**; do not replace its music files with arbitrary SIDs and expect the fade to work.
+TEST92 removes the unintended flicker by rendering the active and navigation selectors directly in the original list-drawing pass. Violet reverse video marks the playing SID continuously (including fade-out); yellow marks navigation independently. Violet takes precedence when both select the same row. No deliberate blink.
+
+The reference disk `SIDPLAY64MIX_TEST92_STEADY_SELECTORS.d81` is 819,200 bytes: one launcher and 100 PSIDs, including 56 NordischSound tracks, 35 DJ Space tracks and nine tracks by other credited artists. This differs from the TEST84B collection. The exact player and its reconstruction recipe are stored here; the full reference D81 is retained separately. The recipe can recreate it from the exact TEST88B, TEST90 or TEST91 D81 without modifying the SID files. The fade lookup is **collection-specific**: do not substitute or reorder tracks without regenerating and validating the table.
 
 ## What Rico's modification adds
 
@@ -27,6 +29,7 @@ The reference test disk is `SIDPLAY64MIX_TEST84B_NORDISCHSOUND_ALL_PURPLE_BOOT.d
 - ENTER on a selected song while music plays first preloads the selected SID at normal volume; after successful staging, an eight-second fade begins, followed by the handoff. First playback is immediate.
 - Startup identification for 6R6 and Rico, fixed centered mixed-case footer, original startup text scroller preserved.
 - New default black/yellow/purple color theme; original themes 1–9 retained.
+- TEST92: independent yellow navigation and stable violet reverse-video playback selectors, rendered in a single pass without flicker or intentional blink.
 - Black screen during decompression, followed by a violet welcome header, device selector, setup questions and input text on black.
 
 ## Running the approved test disk
@@ -38,7 +41,7 @@ LOAD"00PLAYER.PRG",8,1
 RUN
 ```
 
-Select the device, continue through the color-selection screen (0–9 selects a theme), highlight a SID and press RETURN. N advances automatically, R is the original random mode selector and M is manual. The M key cycles these modes. The timer controls (< and >) and F1/F7 controls are inherited from SIDPLAY64. Use the exact reference disk for TEST84B regression tests; the launcher alone is not a complete disk.
+Select the device, continue through the color-selection screen (0–9 selects a theme), highlight a SID and press RETURN. N advances automatically, R is the original random mode selector and M is manual. The M key cycles these modes. The timer controls (< and >) and F1/F7 controls are inherited from SIDPLAY64. Use the exact reference disk for TEST92 regression tests; the launcher alone is not a complete disk.
 
 ### Quick transition test
 
@@ -53,9 +56,9 @@ VICE True Drive Emulation is the tested environment. Real hardware and SD2IEC fi
 
 The root `sidplay64.tas`, `sidplay64.cfg`, `src/`, `bin/` and legacy batch build scripts retain the original source lineage. The original player is not rewritten or claimed as Rico's work.
 
-The expanded Krill/PSID assembler baseline and history are on [the pinned TEST63 source snapshot](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/tree/11a041390476ac1b1a203b41b9c57c3f62ac3a13), which contains the exact TEST59 packed executable used in TEST73–84B. The latest experimental changes were implemented as boot-time binary patches against that executable, **not yet merged into the root 64tass sources**. See the technical guide before rebuilding or editing. The checkpoint contains a reproducible binary patch and the exact binary.
+The expanded Krill/PSID assembler baseline and history are on [the pinned TEST63 source snapshot](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/tree/11a041390476ac1b1a203b41b9c57c3f62ac3a13), which contains the exact TEST59 packed executable underlying TEST92. The latest experimental changes were implemented as boot-time binary patches against that executable, **not yet merged into the root 64tass sources**. See the technical guide before rebuilding or editing. The active checkpoint contains the exact binary and a self-contained, checksum-verified reconstruction recipe. It does not depend on experimental branches. The patched features have not yet been consolidated into named 64tass modules.
 
-Earlier frozen checkpoints under [MASTERS/](MASTERS/) remain intact, including [TEST82 PASS](MASTERS/2026-11-27_TEST82_PASS/README.md). Use a new test branch for every future change; never overwrite an approved checkpoint.
+Earlier frozen checkpoints under [MASTERS/](MASTERS/) remain intact, including [TEST84B](MASTERS/2026-11-27_TEST84B_MASTER/README.md) and [TEST82 PASS](MASTERS/2026-11-27_TEST82_PASS/README.md). Use a new test branch for every future change; never overwrite an approved checkpoint.
 
 ## Credits
 
@@ -63,6 +66,6 @@ Earlier frozen checkpoints under [MASTERS/](MASTERS/) remain intact, including [
 - Tomaz Kac (Tom-Cat) — song-length injector and original 1541 Ultimate II assistance.
 - Krill — fastloader technology.
 - RICO — SID MIX modification, design, experimental development with AI assistance and VICE testing.
-- Benjamin Dibbert (NordischSound) — music used in the reference test collection. SID authorship and original files are preserved; the project does not claim ownership of the music.
+- Benjamin Dibbert (NordischSound), Thanos B. (DJ Space) and the other credited SID composers — music in the TEST92 reference collection. SID authorship and original files are preserved; the project does not claim ownership of the music.
 
 For the original tools, build instructions and device list see [the upstream README](docs/UPSTREAM_README.md). Real-hardware and broader format compatibility must be tested separately.
