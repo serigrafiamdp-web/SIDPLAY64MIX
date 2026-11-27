@@ -1,0 +1,4 @@
+6c98d12a70bffde854aa2e6eaecf9d30eb2a3a6959ece33fb6cbef762272c773  00player.prg
+bfaac11797663c3bc98ed84da99c0b17b81530b1228c7b974d739e5deab52bc1  base_test59.prg
+# Reference D81 retained separately:
+# a5cace5d410f735385aedb8edfe9501ce3eaa6a9b0d0a1b853859f1a1febd323  SIDPLAY64MIX_TEST82_NORDISCHSOUND_BLACK_BOOT.d81
