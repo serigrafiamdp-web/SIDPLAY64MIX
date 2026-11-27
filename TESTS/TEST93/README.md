@@ -1,0 +1,7 @@
+# TEST93 — Hide launcher (VICE pending)
+
+Based on exact approved TEST92 PRG and reference D81. Assumes SpotySID-style layout: launcher entry 0, then at least one SID. Does not inspect filenames or filter arbitrary directory contents. The native display entry clamps offset zero to one when at least two directory entries exist, subtracting one from nonzero cursor position to preserve the selected SID. The native row limit comparison uses absolute directory index to avoid reading beyond the end. During directory scan with only one entry, the launcher may briefly be visible. Directory, SID bytes, fade map, selector rendering and audio engine are unchanged. No follow-playing scroll yet.
+
+Installer helper $4260, clamp $4290, row comparison $42C0, native hooks $C916 and $C991. The original RAM exit at $42E0 remains intact. These helpers overlap TEST450's experimental timer overlay; do not combine blindly. SpotySID remains unchanged; integrate only after separate VICE PASS and redesign shared memory allocation. This reference disk uses TEST92's existing timer, not TEST450 per-track durations.
+
+Local instruction-subset simulation of actual helper bytes: 11,578 cases and installer write verification. Full startup, scrolling, keyboard and transitions in VICE remain untested. Use rebuild.py for exact PRG and optional reference D81. No MASTER promotion.
