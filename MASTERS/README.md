@@ -14,3 +14,5 @@ Preserved checkpoints (newest first):
 | [TEST19](2026-10-27_PASS/README.md) | Early background prefetch checkpoint |
 
 Do not overwrite a historical checkpoint. Future experimental changes should start from the active exact binary and its reconstruction recipe, not from a legacy build of the root assembly. See the [experiment index](../TESTS/README.md).
+
+**Approved companion export MASTER:** [SpotySID TEST451](https://github.com/serigrafiamdp-web/SpotySID/tree/MASTER-2026-11-27-TEST451) — individual duration overlay plus TEST94 player and viewport, user-confirmed VICE PASS. Its generated launcher is playlist-specific, not a replacement for the frozen standalone PRG.

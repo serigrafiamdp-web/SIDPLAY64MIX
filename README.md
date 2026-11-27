@@ -15,7 +15,7 @@ A native Commodore 64 SID player fork of SIDPLAY64 v1.21 by Glenn Rune Gallefoss
 - [Technical architecture and development guide](docs/RICO_MOD_DEVELOPMENT.md)
 - [Original upstream README](docs/UPSTREAM_README.md)
 
-TEST94 hides the launcher from the visible playlist and follows the playing SID at the top on automatic NEXT and manual RETURN. The exact TEST94 reference disk has the original fixed timer. SpotySID's per-song duration export was approved independently in TEST450; the combined integration requires its own playback check.
+TEST94 hides the launcher from the visible playlist and follows the playing SID at the top on automatic NEXT and manual RETURN. The exact TEST94 reference disk has the original fixed timer. SpotySID's per-song duration export was approved independently in TEST450. The combined TEST451 integration was confirmed PASS in VICE by Rico on November 27, 2026, and is frozen in the [SpotySID export MASTER](https://github.com/serigrafiamdp-web/SpotySID/tree/MASTER-2026-11-27-TEST451). The standalone TEST94 PRG remains unchanged; the exporter adapts a copy for each playlist.
 
 TEST92 removes the unintended flicker by rendering the active and navigation selectors directly in the original list-drawing pass. Violet reverse video marks the playing SID continuously (including fade-out); yellow marks navigation independently. Violet takes precedence when both select the same row. No deliberate blink.
 

@@ -31,3 +31,7 @@ Historical recipe files in test branches are retained as-is, and should not be u
 - Consolidate Rico's binary patches into named 64tass modules and establish a full source build matching the current player.
 - Archive the exact reference D81 separately or in GitHub when binary upload is available; the current repository contains the exact player, patch, hashes and a recipe requiring an existing reference D81.
 - Do not remove historic branches until their unique sources, binaries and validation records are inventoried. Keep new tests separate from approved MASTERs.
+
+## Companion export checkpoint
+
+[SpotySID TEST451](https://github.com/serigrafiamdp-web/SpotySID/tree/MASTER-2026-11-27-TEST451) — PASS: D81 with approved TEST94 viewport and individual song lengths, November 27, 2026. This is the approved combined export baseline. The standalone TEST94 binary is unchanged.
