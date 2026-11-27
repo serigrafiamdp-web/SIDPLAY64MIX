@@ -20,7 +20,9 @@ Start here when navigating the project. No historical branch or approved checkpo
 | [TEST89](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/tree/test89-dual-selectors/TESTS/TEST89) | FAIL — bank switch during startup |
 | [TEST90](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/tree/test90-safe-boot-selectors/TESTS/TEST90) | Boot and selectors visible, redraw flicker remained |
 | [TEST91](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/tree/test91-slow-purple-blink/TESTS/TEST91) | Intentional blink experiment, discarded |
-| [TEST92](../MASTERS/2026-11-27_TEST92_MASTER/README.md) | PASS — stable single-pass selectors; promoted to MASTER |
+| [TEST92](../MASTERS/2026-11-27_TEST92_MASTER/README.md) | PASS — stable single-pass selectors; previous MASTER |
+| TEST93 | PASS — launcher hidden; internal SID indices preserved |
+| [TEST94](../MASTERS/2026-11-27_TEST94_MASTER/README.md) | PASS — playing SID moves to first row, automatic and ENTER; current MASTER |
 
 Historical recipe files in test branches are retained as-is, and should not be used as the production rebuild chain. At least one earlier TEST90 recipe differs from the actual binary length; the active TEST92 recipe was replaced by the exact extracted patch and verified independently.
 

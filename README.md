@@ -2,22 +2,24 @@
 
 A native Commodore 64 SID player fork of SIDPLAY64 v1.21 by Glenn Rune Gallefoss (6R6 / GRG). The Rico modification focuses on continuous SID playlists, disk prefetch, smooth transitions and an updated presentation while preserving the original player and interface.
 
-## Current approved MASTER — TEST92 (PASS)
+## Current approved MASTER — TEST94 (PASS)
 
-**Approved in VICE by Rico on November 27, 2026.** TEST92 is the active development baseline. TEST84B and earlier approved checkpoints are preserved.
+**Approved in VICE by Rico on November 27, 2026.** TEST94 is the active development baseline. TEST92, TEST84B and earlier approved checkpoints are preserved.
 
-- [Frozen TEST92 launcher (00player.prg)](MASTERS/2026-11-27_TEST92_MASTER/00player.prg)
-- [MASTER release notes and validation](MASTERS/2026-11-27_TEST92_MASTER/README.md)
-- [Reconstruct and verify the exact TEST92 launcher](MASTERS/2026-11-27_TEST92_MASTER/rebuild_test92.py)
-- [SHA-256 checksums](MASTERS/2026-11-27_TEST92_MASTER/SHA256SUMS.txt)
+- [Frozen TEST94 launcher (00player.prg)](MASTERS/2026-11-27_TEST94_MASTER/00player.prg)
+- [MASTER release notes and validation](MASTERS/2026-11-27_TEST94_MASTER/README.md)
+- [Reconstruct and verify the exact TEST94 launcher](MASTERS/2026-11-27_TEST94_MASTER/rebuild.py)
+- [SHA-256 checksums](MASTERS/2026-11-27_TEST94_MASTER/SHA256SUMS.txt)
 - [All approved checkpoints](MASTERS/README.md)
 - [Repository layout and experiment index](TESTS/README.md)
 - [Technical architecture and development guide](docs/RICO_MOD_DEVELOPMENT.md)
 - [Original upstream README](docs/UPSTREAM_README.md)
 
+TEST94 hides the launcher from the visible playlist and follows the playing SID at the top on automatic NEXT and manual RETURN. The exact TEST94 reference disk has the original fixed timer. SpotySID's per-song duration export was approved independently in TEST450; the combined integration requires its own playback check.
+
 TEST92 removes the unintended flicker by rendering the active and navigation selectors directly in the original list-drawing pass. Violet reverse video marks the playing SID continuously (including fade-out); yellow marks navigation independently. Violet takes precedence when both select the same row. No deliberate blink.
 
-The reference disk `SIDPLAY64MIX_TEST92_STEADY_SELECTORS.d81` is 819,200 bytes: one launcher and 100 PSIDs, including 56 NordischSound tracks, 35 DJ Space tracks and nine tracks by other credited artists. This differs from the TEST84B collection. The exact player and its reconstruction recipe are stored here; the full reference D81 is retained separately. The recipe can recreate it from the exact TEST88B, TEST90 or TEST91 D81 without modifying the SID files. The fade lookup is **collection-specific**: do not substitute or reorder tracks without regenerating and validating the table.
+The prior reference disk `SIDPLAY64MIX_TEST92_STEADY_SELECTORS.d81` is 819,200 bytes: one launcher and 100 PSIDs, including 56 NordischSound tracks, 35 DJ Space tracks and nine tracks by other credited artists. This differs from the TEST84B collection. The exact player and its reconstruction recipe are stored here; the full reference D81 is retained separately. The recipe can recreate it from the exact TEST88B, TEST90 or TEST91 D81 without modifying the SID files. The fade lookup is **collection-specific**: do not substitute or reorder tracks without regenerating and validating the table.
 
 ## What Rico's modification adds
 
@@ -41,7 +43,7 @@ LOAD"00PLAYER.PRG",8,1
 RUN
 ```
 
-Select the device, continue through the color-selection screen (0–9 selects a theme), highlight a SID and press RETURN. N advances automatically, R is the original random mode selector and M is manual. The M key cycles these modes. The timer controls (< and >) and F1/F7 controls are inherited from SIDPLAY64. Use the exact reference disk for TEST92 regression tests; the launcher alone is not a complete disk.
+Select the device, continue through the color-selection screen (0–9 selects a theme), highlight a SID and press RETURN. N advances automatically, R is the original random mode selector and M is manual. The M key cycles these modes. The timer controls (< and >) and F1/F7 controls are inherited from SIDPLAY64. Use the exact TEST94 reference disk for current regression tests; the launcher alone is not a complete disk.
 
 ### Quick transition test
 

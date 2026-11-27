@@ -73,3 +73,7 @@ The packed base is preserved with only five byte replacements and an appended lo
 6. Highest priority: port TEST92 patches into named 64tass modules, replace corpus-index lookup with a safe engine-aware volume strategy and resolve helper memory conflicts. Add regression cases for failed prefetch, pause/restart, random target selection, other load ranges, and NTSC/real 1581 or SD2IEC. Preserve original credits.
 
 Reference history: TEST35 (October 27, 2026) is an earlier confirmed 19-SID checkpoint; TEST59–63 expand compatibility and list handling; TEST73–84B are the NordischSound regression series. TEST84B and TEST82 remain frozen as preceding MASTER checkpoints. No old checkpoint is deleted by this update.
+
+## Active MASTER TEST94 (2026-11-27)
+
+TEST93 and TEST94 were confirmed PASS in VICE by Rico. The frozen TEST94 player is now active, with the exact TEST92 corpus and fade map unchanged. Native hooks $C916/$C991 clamp the viewport above entry 0 and clip by absolute index; $304E and $39C7 hook initial and Krill handoffs. The $4200–$42FF helper page contains selector, launcher hiding and follow-playing routines. The original $42E0 exit remains. SpotySID TEST450's older timer overlay overlaps this page and MUST NOT be applied unchanged. The exact approved TEST94 disk uses the fixed timer; any combined timer integration is a separate test. Start future development from TEST94 rather than TEST92. See [checkpoint](../MASTERS/2026-11-27_TEST94_MASTER/README.md).

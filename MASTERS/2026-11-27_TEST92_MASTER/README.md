@@ -1,6 +1,6 @@
 # MASTER TEST92 — 2026-11-27
 
-**Status: PASS in VICE, approved by Rico on November 27, 2026.** This is the active MASTER. TEST84B is the previous approved MASTER and is not overwritten.
+**Status: PASS in VICE, approved by Rico on November 27, 2026.** This is the previous MASTER, superseded by TEST94. TEST84B is the previous approved MASTER and is not overwritten.
 
 ## Approved behavior
 - Violet reverse-video selector marks the playing SID continuously, including fade-out.
