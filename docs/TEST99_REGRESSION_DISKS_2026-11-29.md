@@ -33,6 +33,6 @@ See [integration log](WBSPOTYSID_INTEGRATION_2026-11-28_29.md).
 - Same byte-identical TEST99 launcher (15,978 bytes); valid file chains, no cross-linked sectors, correct directory block counts.
 - PMAP v1: 100 records, 812 bytes, CRC-16 `3162`, 100 eight-second fade records (method 1), 100 matching BCD timers, 97 direct STA $D418 and three indexed STA $D400,X sites.
 - Header author credits: NordischSound 44, DJ Space 34, Uctumi 21, et1999cc 1. Compared with the prior five disks, 65 normalized SID identities overlap and 35 are additional. Six disks now contain 521 records covering 318 distinct normalized SID identities.
-- **Structural PASS; audible fade and mixed-engine transitions in VICE pending explicit user confirmation.** This verifies the mixed-artist map construction, not general runtime compatibility or support for every group member.
+- **Structural PASS and user-confirmed VICE PASS (29 November 2026): audible fades between different artists.** This validates mixed-artist export and transitions for the tested tracks using the unchanged TEST99 player. It is not exhaustive runtime certification or support for every group member.
 
 Updated local archive: `SIDPLAY64MIX_TEST99_REGRESSION_6_DISKS_2026-11-29.zip` (1,098,265 bytes), SHA-256 `73e1efa7353c1af60da4c18221f5d72463fe4893156c884018c8387c9c3682a3`. Contains all six unchanged D81 images, the fixed player, updated checksums, track CSV and audit JSON. ZIP integrity check passed. No music binaries committed to GitHub.
