@@ -2,6 +2,14 @@
 
 A native Commodore 64 SID player fork of SIDPLAY64 v1.21 by Glenn Rune Gallefoss (6R6 / GRG). The Rico modification focuses on continuous SID playlists, disk prefetch, smooth transitions and an updated presentation while preserving the original player and interface.
 
+## Universal player checkpoint — TEST99 (28 November 2026)
+
+The separate [frozen TEST99 MASTER](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/tree/MASTER-2026-11-28-TEST99) was approved in VICE for the UCTUMI (84 SID) and NordischSound (56 SID) reference disks. The exact same 15,978-byte native player is used for both. SpotySID builds the external PLAYMAP.DAT and individual timer data instead of modifying the executable for each playlist.
+
+During the GitHub interruption, the fixed player and 182 unique full-fade profiles were recovered and integrated into local WBSpotySID. UCTUMI passed; on November 29 the TEST456E exporter also produced audible fades for tested NordischSound and FEGOLHUZZ tracks. Short fades are disabled pending native support, LAXITY fade detection is unresolved, and D64/1541 remains pending. No new native binary revision or change of the default-branch TEST94 baseline is implied.
+
+**[Integration progress and fade diagnostics (28–29 November)](docs/WBSPOTYSID_INTEGRATION_2026-11-28_29.md)** · [Frozen TEST99 technical specification](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/blob/MASTER-2026-11-28-TEST99/docs/UNIVERSAL_EXPORTER.md)
+
 ## Current approved MASTER — TEST94 (PASS)
 
 **Approved in VICE by Rico on November 27, 2026.** TEST94 is the active development baseline. TEST92, TEST84B and earlier approved checkpoints are preserved.
