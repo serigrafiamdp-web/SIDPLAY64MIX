@@ -2,17 +2,25 @@
 
 A native Commodore 64 SID player fork of SIDPLAY64 v1.21 by Glenn Rune Gallefoss (6R6 / GRG). The Rico modification focuses on continuous SID playlists, disk prefetch, smooth transitions and an updated presentation while preserving the original player and interface.
 
+## Current approved MASTER — TEST482 (18 December 2026)
+
+Rico confirmed VICE PASS for joystick navigation and the Joyport 1 horizontal ghost fix in TEST482. The exact 16,188-byte TEST482 PRG supersedes TEST99 for ordinary SpotySID D81 exports; TEST99 and earlier checkpoints remain frozen. Vertical movement works in both ports, keyboard-mode Joyport 1 horizontal ghosts are suppressed, and the TEST99 audio/PMAP engine is unchanged. The specialized LUKHASH TEST479 remains independent.
+
+- [Exact approved launcher](MASTERS/2026-12-18_TEST482_PASS/00player.prg)
+- [Checkpoint, checksums and reconstruction](MASTERS/2026-12-18_TEST482_PASS/README.md)
+- [Source patch and regression tests](TESTS/TEST482_JOYSTICK_GUARD/README.md)
+
 ## Universal player checkpoint — TEST99 (28 November 2026)
 
 The separate [frozen TEST99 MASTER](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/tree/MASTER-2026-11-28-TEST99) was approved in VICE for the UCTUMI (84 SID) and NordischSound (56 SID) reference disks. The exact same 15,978-byte native player is used for both. SpotySID builds the external PLAYMAP.DAT and individual timer data instead of modifying the executable for each playlist.
 
-During the GitHub interruption, the fixed player and 182 unique full-fade profiles were recovered and integrated into local WBSpotySID. UCTUMI passed; on November 29 the TEST456E exporter also produced audible fades for tested NordischSound and FEGOLHUZZ tracks. Short fades are disabled pending native support, LAXITY fade detection is unresolved, and D64/1541 remains pending. No new native binary revision or change of the default-branch TEST94 baseline is implied.
+During the GitHub interruption, the fixed player and 182 unique full-fade profiles were recovered and integrated into local WBSpotySID. UCTUMI passed; on November 29 the TEST456E exporter also produced audible fades for tested NordischSound and FEGOLHUZZ tracks. Short fades are disabled pending native support, LAXITY fade detection is unresolved, and D64/1541 remains pending. This was the historical TEST99 checkpoint, before TEST482 promotion.
 
 **[Integration progress and fade diagnostics (28–29 November)](docs/WBSPOTYSID_INTEGRATION_2026-11-28_29.md)** · [Frozen TEST99 technical specification](https://github.com/serigrafiamdp-web/SIDPLAY64MIX/blob/MASTER-2026-11-28-TEST99/docs/UNIVERSAL_EXPORTER.md)
 
-## Current approved MASTER — TEST94 (PASS)
+## Previous approved MASTER — TEST94 (PASS)
 
-**Approved in VICE by Rico on November 27, 2026.** TEST94 is the active development baseline. TEST92, TEST84B and earlier approved checkpoints are preserved.
+**Approved in VICE by Rico on November 27, 2026.** TEST94 is preserved as the previous default-branch development baseline. TEST92, TEST84B and earlier approved checkpoints are preserved.
 
 - [Frozen TEST94 launcher (00player.prg)](MASTERS/2026-11-27_TEST94_MASTER/00player.prg)
 - [MASTER release notes and validation](MASTERS/2026-11-27_TEST94_MASTER/README.md)

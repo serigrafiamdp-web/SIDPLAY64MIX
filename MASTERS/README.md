@@ -1,12 +1,14 @@
 # Approved MASTER checkpoints
 
-**Active MASTER: [TEST94](2026-11-27_TEST94_MASTER/README.md)** — hidden launcher and follow-playing viewport; Rico-confirmed PASS, November 27, 2026.
+**Active MASTER: [TEST482](2026-12-18_TEST482_PASS/README.md)** — joystick navigation PASS, December 18, 2026.
 
 Preserved checkpoints (newest first):
 
 | Checkpoint | Purpose |
 |---|---|
-| [TEST94](2026-11-27_TEST94_MASTER/README.md) | Current approved player; exact PRG and reconstruction |
+| [TEST482](2026-12-18_TEST482_PASS/README.md) | Current approved universal player; joystick navigation and guard |
+| [TEST99](2026-11-28_TEST99_PASS/README.md) | Previous universal player; PMAP and timers |
+| [TEST94](2026-11-27_TEST94_MASTER/README.md) | Previous approved player; exact PRG and reconstruction |
 | [TEST92](2026-11-27_TEST92_MASTER/README.md) | Previous approved player; exact PRG, patch, reconstruction and checksums |
 | [TEST84B](2026-11-27_TEST84B_MASTER/README.md) | Previous MASTER, all-purple boot prompts and eight-second fade |
 | [TEST82](2026-11-27_TEST82_PASS/README.md) | Prior PASS baseline |
