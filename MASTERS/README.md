@@ -1,12 +1,13 @@
 # Approved MASTER checkpoints
 
-**Active MASTER: [TEST482](2026-12-18_TEST482_PASS/README.md)** — joystick navigation PASS, December 18, 2026.
+**Active MASTER: [TEST483](2026-12-18_TEST483_PASS/README.md)** — dual-port FIRE as native RETURN, user-confirmed PASS, December 18, 2026.
 
 Preserved checkpoints (newest first):
 
 | Checkpoint | Purpose |
 |---|---|
-| [TEST482](2026-12-18_TEST482_PASS/README.md) | Current approved universal player; joystick navigation and guard |
+| [TEST483](2026-12-18_TEST483_PASS/README.md) | Current approved universal player; FIRE + joystick navigation |
+| [TEST482](2026-12-18_TEST482_PASS/README.md) | Previous approved universal player; joystick navigation and guard |
 | [TEST99](2026-11-28_TEST99_PASS/README.md) | Previous universal player; PMAP and timers |
 | [TEST94](2026-11-27_TEST94_MASTER/README.md) | Previous approved player; exact PRG and reconstruction |
 | [TEST92](2026-11-27_TEST92_MASTER/README.md) | Previous approved player; exact PRG, patch, reconstruction and checksums |

@@ -2,7 +2,15 @@
 
 A native Commodore 64 SID player fork of SIDPLAY64 v1.21 by Glenn Rune Gallefoss (6R6 / GRG). The Rico modification focuses on continuous SID playlists, disk prefetch, smooth transitions and an updated presentation while preserving the original player and interface.
 
-## Current approved MASTER — TEST482 (18 December 2026)
+## Current approved MASTER — TEST483 (18 December 2026)
+
+Rico confirmed FIRE PASS: either joystick port now selects and plays a song using the same native RETURN routine. This exact approved 16,207-byte player supersedes TEST482 for ordinary SpotySID D81 exports. The vertical navigation, horizontal guard, IRQ, fade/timer engine and PMAP remain unchanged; LUKHASH TEST479 remains independent.
+
+- [Exact approved launcher](MASTERS/2026-12-18_TEST483_PASS/00player.prg)
+- [Checkpoint, checksums and reconstruction](MASTERS/2026-12-18_TEST483_PASS/README.md)
+- [Source patch and regression tests](TESTS/TEST483_JOYSTICK_FIRE/README.md)
+
+## Previous approved MASTER — TEST482 (18 December 2026)
 
 Rico confirmed VICE PASS for joystick navigation and the Joyport 1 horizontal ghost fix in TEST482. The exact 16,188-byte TEST482 PRG supersedes TEST99 for ordinary SpotySID D81 exports; TEST99 and earlier checkpoints remain frozen. Vertical movement works in both ports, keyboard-mode Joyport 1 horizontal ghosts are suppressed, and the TEST99 audio/PMAP engine is unchanged. The specialized LUKHASH TEST479 remains independent.
 
